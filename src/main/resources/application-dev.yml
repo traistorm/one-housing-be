@@ -1,0 +1,45 @@
+server:
+  port: 10000
+spring:
+  jpa:
+    show-sql: false
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+      naming:
+        physical-strategy: org.springframework.boot.orm.jpa.hibernate.SpringPhysicalNamingStrategy
+        implicit-strategy: org.springframework.boot.orm.jpa.hibernate.SpringImplicitNamingStrategy
+    properties:
+      hibernate:
+        globally_quoted_identifiers: true
+  datasource :
+    url: jdbc:mysql://localhost:3306/aoede-blog?allowPublicKeyRetrieval=true&useSSL=false&useUnicode=true&characterEncoding=UTF-8
+    username : root
+    password : mancity1st
+  messages:
+    basename: i18n/messages
+    cache-seconds: -1
+    encoding: UTF-8
+  servlet:
+    multipart:
+      max-file-size: 3MB
+      max-request-size: 3MB
+security:
+  basic:
+    enabled: false
+socket-server:
+  port: 8085
+  host: 127.0.0.1
+friendly:
+  url: http://localhost:10001
+chatbot:
+  url: http://localhost:8446
+imgbb:
+  api-key: 43ce4454963da3638c162f6fb6944042
+  api-upload-url: https://api.imgbb.com/1/upload
+base-url: http://localhost:10000
+python-utils-service-base-url: http://localhost:5000
+logging:
+  file:
+    name: logs/aoede-blog.log
+allowed-origins: http://localhost:[*], https://*.aoede.blog:[*], https://aoede.blog:[*], https://*.aeode.blog:[*], https://*.traistorm.io.vn:[*], https://traistorm.io.vn:[*]
